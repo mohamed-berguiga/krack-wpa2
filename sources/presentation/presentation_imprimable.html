@@ -1,0 +1,270 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap"><style>
+@page { size:1920px 1080px; margin:0 }
+* { margin:0; box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+body { margin:0 }
+section { padding:128px; background:#F6F5F1; color:#0F1B2D; font-family:'IBM Plex Sans', Arial, sans-serif; display:flex; flex-direction:column; gap:48px; }
+section.dark { background:#0F1B2D; color:#F6F5F1; }
+section.accent { background:#E8833A; color:#0F1B2D; }
+section.cover { justify-content:space-between; }
+section.center { justify-content:center; }
+h1 { font-size:88px; font-weight:700; line-height:1.08; }
+h2 { font-size:60px; font-weight:600; line-height:1.12; }
+h3 { font-size:34px; font-weight:600; line-height:1.25; }
+.head { display:flex; flex-direction:column; gap:16px; }
+.eyebrow { font-size:24px; font-weight:600; letter-spacing:3px; text-transform:uppercase; color:#B8561B; }
+section.dark .eyebrow { color:#F0A06A; }
+section.accent .eyebrow { color:#0F1B2D; }
+.lead { font-size:32px; line-height:1.45; color:#4A5568; }
+section.dark .lead { color:#B8C4D6; }
+section.accent .lead { color:#0F1B2D; }
+.txt { font-size:26px; line-height:1.45; color:#4A5568; }
+section.dark .txt { color:#B8C4D6; }
+.meta { font-size:26px; color:#B8C4D6; }
+.num { font-size:24px; font-weight:600; color:#B8561B; font-family:'JetBrains Mono', 'Courier New', monospace; }
+section.dark .num { color:#F0A06A; }
+.mono { font-family:'JetBrains Mono', 'Courier New', monospace; }
+.grid { display:grid; gap:32px; }
+.g2 { grid-template-columns:1fr 1fr; }
+.g3 { grid-template-columns:1fr 1fr 1fr; }
+.g4 { grid-template-columns:1fr 1fr 1fr 1fr; }
+.card { background:#FDFCF9; border:2px solid #DAD6CC; border-radius:16px; padding:36px; display:flex; flex-direction:column; gap:14px; }
+.card.hl { background:#FBEFE6; border-color:#B8561B; }
+section.dark .card { background:#16263D; border-color:#2C3E5A; }
+.note { font-size:28px; line-height:1.4; padding:28px 36px; border-radius:12px; background:#EDEAE2; color:#0F1B2D; }
+.note.hl { background:#FBEFE6; border-left:8px solid #B8561B; }
+.row { display:flex; align-items:center; gap:24px; }
+.row .card { flex:1; }
+.arrow { width:56px; height:28px; background:#B8561B; }
+.formula { font-family:'JetBrains Mono', 'Courier New', monospace; font-size:96px; font-weight:600; color:#F0A06A; }
+.big { font-size:180px; font-weight:700; line-height:1; color:#B8561B; }
+.t { font-size:26px; color:#0F1B2D; width:100%; }
+.hlrow { background:#FBEFE6; }
+.split { display:grid; grid-template-columns:1.6fr 1fr; gap:48px; align-items:start; }
+.shot { background:#EDEAE2; border:2px dashed #B9B3A5; border-radius:16px; }
+.rise { animation:rise 600ms ease-out both; animation-delay:calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity:0; transform:translateY(24px); } }
+
+section { width:1920px; height:1080px; overflow:hidden; page-break-after:always; break-after:page }
+.rise { animation:none !important }
+table.t { border-collapse:collapse }
+.t th { text-align:left; font-size:24px; font-weight:600; color:#4A5568; padding:18px 20px; border-bottom:3px solid #0F1B2D }
+.t td { padding:20px; border-bottom:1px solid #DAD6CC; vertical-align:top }
+section.dark .t td, section.dark .t th { color:#F6F5F1; border-color:#2C3E5A }
+img.shot { border-style:solid }
+ul,ol { padding-left:1.2em }
+</style></head><body><section id="cover" class="dark cover" data-transition="fade">
+<p class="eyebrow">Sécurité des réseaux sans fil · Projet de module</p>
+<div class="head">
+<h1>Attaques par réinstallation de clé (KRACK) contre WPA2</h1>
+<p class="lead">Étude et simulation</p>
+</div>
+<div class="head">
+<p class="meta">Réalisé par : Mohamed Berguiga · Yahya Hattab · Mohamed Ali Jaziri</p>
+<p class="meta">Encadrant : Ahmed Ben Farah · Jeudi 3 décembre 2026</p>
+</div>
+
+</section>
+<section id="plan">
+<div class="head">
+<p class="eyebrow">Plan</p>
+<h2>Déroulement de la présentation</h2>
+</div>
+<div class="grid g3">
+<div class="card rise" style="--i:0"><p class="num">01</p><h3>Contexte et historique</h3></div>
+<div class="card rise" style="--i:1"><p class="num">02</p><h3>Fondements de WPA2</h3></div>
+<div class="card rise" style="--i:2"><p class="num">03</p><h3>L’attaque KRACK</h3></div>
+<div class="card rise" style="--i:3"><p class="num">04</p><h3>Impact et CVE</h3></div>
+<div class="card rise" style="--i:4"><p class="num">05</p><h3>Simulation et résultats</h3></div>
+<div class="card rise" style="--i:5"><p class="num">06</p><h3>Contre-mesures et conclusion</h3></div>
+</div>
+
+</section>
+<section id="contexte">
+<div class="head">
+<p class="eyebrow">Contexte</p>
+<h2>Sur un canal radio ouvert, la sécurité repose sur la cryptographie</h2>
+</div>
+<div class="grid g3">
+<div class="card rise" style="--i:0"><h3>Authentification</h3><p class="txt">Seuls les clients autorisés rejoignent le réseau.</p></div>
+<div class="card rise" style="--i:1"><h3>Confidentialité</h3><p class="txt">Un observateur ne peut pas lire les trames.</p></div>
+<div class="card rise" style="--i:2"><h3>Intégrité et anti-rejeu</h3><p class="txt">Une trame ne peut être ni modifiée ni réémise.</p></div>
+</div>
+<p class="note hl rise" style="--i:3"><b>Problématique :</b> comment WPA2, dont le handshake a été prouvé sûr en 2005, a-t-il pu être contourné en 2017 ?</p>
+
+</section>
+<section id="historique">
+<div class="head">
+<p class="eyebrow">Historique</p>
+<h2>Chaque génération de protocole a été suivie d’une attaque</h2>
+</div>
+<div class="grid g4">
+<div class="card rise" style="--i:0"><p class="num">1997</p><h3>WEP</h3><p class="txt">RC4, IV de 24 bits</p><p class="txt"><b>Cassé :</b> FMS (2001), PTW (2007)</p></div>
+<div class="card rise" style="--i:1"><p class="num">2003</p><h3>WPA</h3><p class="txt">TKIP, intégrité Michael</p><p class="txt"><b>Cassé :</b> Beck-Tews (2008)</p></div>
+<div class="card hl rise" style="--i:2"><p class="num">2004</p><h3>WPA2</h3><p class="txt">AES-CCMP, 4-way handshake</p><p class="txt"><b>Cassé :</b> KRACK (2017)</p></div>
+<div class="card rise" style="--i:3"><p class="num">2018</p><h3>WPA3</h3><p class="txt">SAE (Dragonfly), PMF obligatoire</p><p class="txt"><b>Failles :</b> Dragonblood (2019)</p></div>
+</div>
+<p class="txt">KRACK est la première attaque contre WPA2 qui fonctionne <b>quel que soit le mot de passe</b> : elle vise la logique du protocole, pas la cryptographie.</p>
+
+</section>
+<section id="cles" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Fondements de WPA2</p>
+<h2>Une hiérarchie de clés dérivées de la PMK</h2>
+</div>
+<div class="row">
+<div class="card rise" style="--i:0"><h3>Phrase secrète + SSID</h3><p class="txt">Connue des utilisateurs</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card rise" style="--i:1"><h3>PMK · 256 bits</h3><p class="txt">PBKDF2, 4096 itérations</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card rise" style="--i:2"><h3>PTK · 384 bits</h3><p class="txt">PMK + ANonce + SNonce + MAC</p></div>
+</div>
+<div class="grid g3">
+<div class="card rise" style="--i:3"><p class="num">KCK</p><p class="txt">Calcule le MIC des messages du handshake</p></div>
+<div class="card rise" style="--i:4"><p class="num">KEK</p><p class="txt">Chiffre la GTK envoyée dans le message 3</p></div>
+<div class="card hl rise" style="--i:5"><p class="num">TK</p><p class="txt">Chiffre les données (CCMP) : <b>cible de KRACK</b></p></div>
+</div>
+
+</section>
+<section id="handshake">
+<div class="head">
+<p class="eyebrow">Fondements de WPA2</p>
+<h2>Le 4-way handshake : la clé est installée au message 3</h2>
+</div>
+<table class="t">
+<tr><th style="width:10%">Msg</th><th style="width:18%">Sens</th><th style="width:38%">Contenu</th><th style="width:34%">Action</th></tr>
+<tr><td>1</td><td>AP → client</td><td>ANonce, compteur r</td><td>Le client calcule la PTK</td></tr>
+<tr><td>2</td><td>client → AP</td><td>SNonce, compteur r, MIC</td><td>L’AP calcule la PTK</td></tr>
+<tr class="hlrow"><td>3</td><td>AP → client</td><td>ANonce, GTK chiffrée, r+1, MIC</td><td><b>Le client installe PTK et GTK</b></td></tr>
+<tr><td>4</td><td>client → AP</td><td>Accusé de réception, r+1, MIC</td><td>L’AP installe la PTK</td></tr>
+</table>
+<p class="note hl rise" style="--i:1">Si le message 4 se perd, l’AP <b>retransmet le message 3</b>, et la norme impose au client de l’accepter.</p>
+
+</section>
+<section id="nonce" class="dark center">
+<div class="head">
+<p class="eyebrow">Le cœur du problème</p>
+<h2>Même clé + même nonce = même keystream</h2>
+</div>
+<p class="formula rise" style="--i:1">C1 ⊕ C2 = P1 ⊕ P2</p>
+<p class="lead rise" style="--i:2">CCMP chiffre en mode CTR : le keystream ne dépend que de la clé TK et du numéro de paquet (PN). Si le PN se répète, un seul texte clair connu (en-tête ARP, DHCP…) suffit à révéler l’autre.</p>
+
+</section>
+<section id="krack">
+<div class="head">
+<p class="eyebrow">L’attaque KRACK</p>
+<h2>Un message 3 retransmis remet le compteur à zéro</h2>
+</div>
+<div class="grid g4">
+<div class="card rise" style="--i:0"><p class="num">ÉTAPE 1</p><h3>Handshake relayé</h3><p class="txt">Le client reçoit le message 3 et installe la PTK. PN = 0.</p></div>
+<div class="card rise" style="--i:1"><p class="num">ÉTAPE 2</p><h3>Message 4 bloqué</h3><p class="txt">L’AP ne reçoit pas l’accusé : pour lui, le handshake n’est pas fini.</p></div>
+<div class="card rise" style="--i:2"><p class="num">ÉTAPE 3</p><h3>Trafic chiffré</h3><p class="txt">Le client émet des trames avec PN = 1, 2, 3…</p></div>
+<div class="card hl rise" style="--i:3"><p class="num">ÉTAPE 4</p><h3>Réinstallation</h3><p class="txt">L’AP retransmet le message 3. Le client réinstalle la même clé : <b>PN = 0</b>.</p></div>
+</div>
+<p class="txt">Hypothèse : l’attaquant est en position d’homme du milieu (MitM multicanal). Il ne connaît ni le mot de passe ni la PMK.</p>
+
+</section>
+<section id="impact">
+<div class="head">
+<p class="eyebrow">Impact</p>
+<h2>Dix CVE, et un cas critique : la clé nulle</h2>
+</div>
+<div class="split">
+<table class="t">
+<tr><th style="width:62%">Système</th><th style="width:38%">Gravité</th></tr>
+<tr class="hlrow"><td>Linux, Android 6.0+ (wpa_supplicant 2.4/2.5)</td><td><b>Critique : clé nulle</b></td></tr>
+<tr><td>macOS, OpenBSD</td><td>Élevée</td></tr>
+<tr><td>Points d’accès avec 802.11r (FT)</td><td>Élevée</td></tr>
+<tr><td>Windows, iOS</td><td>Moyenne (GTK seulement)</td></tr>
+</table>
+<div class="card hl rise" style="--i:1">
+<p class="big">41 %</p>
+<p class="txt">des appareils Android en 2017 installaient une TK <b>entièrement nulle</b> lors de la réinstallation, selon les auteurs : tout leur trafic devenait lisible.</p>
+</div>
+</div>
+<p class="txt">CVE-2017-13077 à 13088 · Ce que KRACK ne permet pas : retrouver le mot de passe, ni lire un trafic protégé par HTTPS ou un VPN.</p>
+
+</section>
+<section id="simulation" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Simulation</p>
+<h2>Une étude expérimentale en deux volets</h2>
+</div>
+<div class="grid g2">
+<div class="card rise" style="--i:0"><p class="num">VOLET 1</p><h3>Analyse Wireshark</h3><p class="txt">Handshake réel issu d’une capture publique (wpa-Induction.pcap), filtre eapol : nonces, compteur de rejeu, bit Install.</p></div>
+<div class="card rise" style="--i:1"><p class="num">VOLET 2</p><h3>Modélisation logicielle</h3><p class="txt">Point d’accès, client vulnérable ou corrigé, canal qui bloque le message 4, chiffrement AES-CTR.</p></div>
+</div>
+<div class="grid g3">
+<p class="note rise" style="--i:2"><b>S1</b> · Référence, sans perte</p>
+<p class="note hl rise" style="--i:3"><b>S2</b> · Client vulnérable</p>
+<p class="note rise" style="--i:4"><b>S3</b> · Client corrigé</p>
+</div>
+
+</section>
+<section id="wireshark">
+<div class="head">
+<p class="eyebrow">Volet 1 · Wireshark</p>
+<h2>Le message 3 porte le bit Install</h2>
+</div>
+<div class="split">
+<img src="fig5-eapol.jpg" alt="Capture Wireshark : filtre eapol, les quatre messages du handshake" class="shot" style="width:980px;height:560px;object-fit:contain">
+<div class="grid">
+<div class="card rise" style="--i:0"><p class="num">MESSAGES 1 ET 3</p><p class="txt">Portent l’ANonce</p></div>
+<div class="card hl rise" style="--i:1"><p class="num">MESSAGE 3</p><p class="txt">Install = 1, GTK chiffrée, compteur r+1</p></div>
+<div class="card rise" style="--i:2"><p class="num">MESSAGE 4</p><p class="txt">Accusé de réception, compteur r+1</p></div>
+</div>
+</div>
+
+</section>
+<section id="resultats">
+<div class="head">
+<p class="eyebrow">Volet 2 · Résultats</p>
+<h2>Seul le client vulnérable réutilise le nonce</h2>
+</div>
+<table class="t">
+<tr><th style="width:28%">Scénario</th><th style="width:24%">PN avant le message 3 retransmis</th><th style="width:24%">PN après</th><th style="width:24%">PN réutilisés</th></tr>
+<tr><td>S1 · Référence</td><td>1, 2, 3, 4</td><td>(pas de retransmission)</td><td>0</td></tr>
+<tr class="hlrow"><td><b>S2 · Client vulnérable</b></td><td>1, 2</td><td><b>1, 2</b></td><td><b>2 : keystream réutilisé</b></td></tr>
+<tr><td>S3 · Client corrigé</td><td>1, 2</td><td>3, 4</td><td>0</td></tr>
+</table>
+<div class="grid g2">
+<p class="note rise" style="--i:1">S2 : avec un texte clair connu, KS1 = CA ⊕ PA, puis PC = CC ⊕ KS1.</p>
+<p class="note hl rise" style="--i:2">S3 : le client répond au message 3, mais <b>ne réinstalle pas</b> une clé déjà installée.</p>
+</div>
+
+</section>
+<section id="contremesures" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Contre-mesures</p>
+<h2>Une mise à jour logicielle suffit</h2>
+</div>
+<div class="grid g2">
+<div class="card hl rise" style="--i:0"><h3>Protocole</h3><p class="txt">Ne jamais réinstaller une clé déjà installée (wpa_supplicant 2.7, IEEE 802.11-2020).</p></div>
+<div class="card rise" style="--i:1"><h3>Éditeurs</h3><p class="txt">Windows (octobre 2017), iOS 11.1, Android (novembre 2017), Linux.</p></div>
+<div class="card rise" style="--i:2"><h3>Réseau</h3><p class="txt">CCMP seul, PMF (802.11w), 802.11r désactivé sur les AP non corrigés.</p></div>
+<div class="card rise" style="--i:3"><h3>Utilisateur</h3><p class="txt">HTTPS, VPN, SSH : le chiffrement de bout en bout reste intact.</p></div>
+</div>
+<p class="txt"><b>WPA3</b> conserve le 4-way handshake après SAE : ces correctifs restent nécessaires.</p>
+
+</section>
+<section id="conclusion" class="dark">
+<div class="head">
+<p class="eyebrow">Conclusion</p>
+<h2>Trois enseignements de KRACK</h2>
+</div>
+<div class="grid g3">
+<div class="card rise" style="--i:0"><p class="num">01</p><h3>Modéliser l’état</h3><p class="txt">Une preuve doit couvrir l’installation des clés et les compteurs, pas seulement leur secret.</p></div>
+<div class="card rise" style="--i:1"><p class="num">02</p><h3>Nonce unique</h3><p class="txt">Pour CTR et GCM, réutiliser un nonce annule toute la confidentialité.</p></div>
+<div class="card rise" style="--i:2"><p class="num">03</p><h3>Défense en profondeur</h3><p class="txt">TLS et les VPN ont protégé les données quand WPA2 a cédé.</p></div>
+</div>
+<p class="lead">Perspectives : WPA3 et SAE, Dragonblood (2019), FragAttacks (2021).</p>
+
+</section>
+<section id="merci" class="accent center">
+<div class="head">
+<h1>Merci de votre attention</h1>
+<p class="lead">Questions ?</p>
+</div>
+<p class="lead">Référence principale : M. Vanhoef, F. Piessens, « Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2 », ACM CCS 2017 · krackattacks.com</p>
+
+</section>
+</body></html>

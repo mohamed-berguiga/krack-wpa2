@@ -1,0 +1,14 @@
+<section id="historique">
+<div class="head">
+<p class="eyebrow">Historique</p>
+<h2>Chaque génération de protocole a été suivie d’une attaque</h2>
+</div>
+<div class="grid g4">
+<div class="card rise" style="--i:0"><p class="num">1997</p><h3>WEP</h3><p class="txt">RC4, IV de 24 bits</p><p class="txt"><b>Cassé :</b> FMS (2001), PTW (2007)</p></div>
+<div class="card rise" style="--i:1"><p class="num">2003</p><h3>WPA</h3><p class="txt">TKIP, intégrité Michael</p><p class="txt"><b>Cassé :</b> Beck-Tews (2008)</p></div>
+<div class="card hl rise" style="--i:2"><p class="num">2004</p><h3>WPA2</h3><p class="txt">AES-CCMP, 4-way handshake</p><p class="txt"><b>Cassé :</b> KRACK (2017)</p></div>
+<div class="card rise" style="--i:3"><p class="num">2018</p><h3>WPA3</h3><p class="txt">SAE (Dragonfly), PMF obligatoire</p><p class="txt"><b>Failles :</b> Dragonblood (2019)</p></div>
+</div>
+<p class="txt">KRACK est la première attaque contre WPA2 qui fonctionne <b>quel que soit le mot de passe</b> : elle vise la logique du protocole, pas la cryptographie.</p>
+<aside>WEP utilisait RC4 avec un vecteur d’initialisation trop court, qui se répétait : on retrouvait la clé en quelques minutes. WPA était une solution de transition avec TKIP. WPA2 a apporté AES-CCMP et était considéré comme sûr pendant treize ans. KRACK a montré le contraire, et WPA3 a été annoncé en 2018.</aside>
+</section>

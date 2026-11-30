@@ -1,0 +1,19 @@
+<section id="cles" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Fondements de WPA2</p>
+<h2>Une hiérarchie de clés dérivées de la PMK</h2>
+</div>
+<div class="row">
+<div class="card rise" style="--i:0"><h3>Phrase secrète + SSID</h3><p class="txt">Connue des utilisateurs</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card rise" style="--i:1"><h3>PMK · 256 bits</h3><p class="txt">PBKDF2, 4096 itérations</p></div>
+<x-shape kind="arrow-right" class="arrow"></x-shape>
+<div class="card rise" style="--i:2"><h3>PTK · 384 bits</h3><p class="txt">PMK + ANonce + SNonce + MAC</p></div>
+</div>
+<div class="grid g3">
+<div class="card rise" style="--i:3"><p class="num">KCK</p><p class="txt">Calcule le MIC des messages du handshake</p></div>
+<div class="card rise" style="--i:4"><p class="num">KEK</p><p class="txt">Chiffre la GTK envoyée dans le message 3</p></div>
+<div class="card hl rise" style="--i:5"><p class="num">TK</p><p class="txt">Chiffre les données (CCMP) : <b>cible de KRACK</b></p></div>
+</div>
+<aside>La PMK est calculée à partir de la phrase secrète et du SSID, et n’est jamais transmise. À chaque connexion, le 4-way handshake dérive une PTK fraîche à partir de la PMK et de deux nombres aléatoires. La PTK se découpe en trois clés. La TK chiffre les données : c’est elle, avec la GTK pour le broadcast, que KRACK fait réinstaller.</aside>
+</section>

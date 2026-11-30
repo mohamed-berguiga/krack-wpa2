@@ -1,0 +1,14 @@
+<section id="contremesures" data-transition="fade">
+<div class="head">
+<p class="eyebrow">Contre-mesures</p>
+<h2>Une mise à jour logicielle suffit</h2>
+</div>
+<div class="grid g2">
+<div class="card hl rise" style="--i:0"><h3>Protocole</h3><p class="txt">Ne jamais réinstaller une clé déjà installée (wpa_supplicant 2.7, IEEE 802.11-2020).</p></div>
+<div class="card rise" style="--i:1"><h3>Éditeurs</h3><p class="txt">Windows (octobre 2017), iOS 11.1, Android (novembre 2017), Linux.</p></div>
+<div class="card rise" style="--i:2"><h3>Réseau</h3><p class="txt">CCMP seul, PMF (802.11w), 802.11r désactivé sur les AP non corrigés.</p></div>
+<div class="card rise" style="--i:3"><h3>Utilisateur</h3><p class="txt">HTTPS, VPN, SSH : le chiffrement de bout en bout reste intact.</p></div>
+</div>
+<p class="txt"><b>WPA3</b> conserve le 4-way handshake après SAE : ces correctifs restent nécessaires.</p>
+<aside>La correction est simple : le client garde la trace de la clé installée et ne la réinstalle pas si elle est identique. Il répond toujours au message 3, donc la compatibilité est préservée. Il faut surtout mettre à jour les clients. Côté utilisateur, HTTPS et les VPN ont protégé les données même quand WPA2 était vulnérable.</aside>
+</section>

@@ -1,0 +1,17 @@
+<section id="resultats">
+<div class="head">
+<p class="eyebrow">Volet 2 · Résultats</p>
+<h2>Seul le client vulnérable réutilise le nonce</h2>
+</div>
+<table class="t">
+<tr><th style="width:28%">Scénario</th><th style="width:24%">PN avant le message 3 retransmis</th><th style="width:24%">PN après</th><th style="width:24%">PN réutilisés</th></tr>
+<tr><td>S1 · Référence</td><td>1, 2, 3, 4</td><td>(pas de retransmission)</td><td>0</td></tr>
+<tr class="hlrow"><td><b>S2 · Client vulnérable</b></td><td>1, 2</td><td><b>1, 2</b></td><td><b>2 : keystream réutilisé</b></td></tr>
+<tr><td>S3 · Client corrigé</td><td>1, 2</td><td>3, 4</td><td>0</td></tr>
+</table>
+<div class="grid g2">
+<p class="note rise" style="--i:1">S2 : avec un texte clair connu, KS1 = CA ⊕ PA, puis PC = CC ⊕ KS1.</p>
+<p class="note hl rise" style="--i:2">S3 : le client répond au message 3, mais <b>ne réinstalle pas</b> une clé déjà installée.</p>
+</div>
+<aside>Dans le scénario de référence, aucun numéro de paquet n’est réutilisé. Dans le scénario vulnérable, après la retransmission, le client repart à 1 : les trames C et D utilisent le même keystream que A et B. Si le contenu de A est connu, on retrouve celui de C. Dans le scénario corrigé, le compteur continue à 3 et 4 : aucune réutilisation.</aside>
+</section>

@@ -1,0 +1,13 @@
+<section id="conclusion" class="dark">
+<div class="head">
+<p class="eyebrow">Conclusion</p>
+<h2>Trois enseignements de KRACK</h2>
+</div>
+<div class="grid g3">
+<div class="card rise" style="--i:0"><p class="num">01</p><h3>Modéliser l’état</h3><p class="txt">Une preuve doit couvrir l’installation des clés et les compteurs, pas seulement leur secret.</p></div>
+<div class="card rise" style="--i:1"><p class="num">02</p><h3>Nonce unique</h3><p class="txt">Pour CTR et GCM, réutiliser un nonce annule toute la confidentialité.</p></div>
+<div class="card rise" style="--i:2"><p class="num">03</p><h3>Défense en profondeur</h3><p class="txt">TLS et les VPN ont protégé les données quand WPA2 a cédé.</p></div>
+</div>
+<p class="lead">Perspectives : WPA3 et SAE, Dragonblood (2019), FragAttacks (2021).</p>
+<aside>Pour conclure : KRACK montre qu’un protocole prouvé sûr peut être contourné quand deux comportements légitimes se combinent, la retransmission et l’installation de clé. La correction est simple, mais la leçon est durable : les preuves formelles doivent modéliser l’état du chiffrement, l’unicité du nonce est absolue, et le chiffrement de bout en bout reste indispensable.</aside>
+</section>

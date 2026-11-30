@@ -1,0 +1,154 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8">
+<title>Guide de réalisation du projet KRACK</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+@page { size:A4; margin:18mm 17mm 18mm 17mm }
+* { box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact }
+body { font-family:'IBM Plex Sans',Arial,sans-serif; font-size:10.5pt; line-height:1.5; color:#1d2633; margin:0 }
+h1 { font-size:24pt; line-height:1.15; margin:0 0 6pt; color:#0F1B2D }
+h2 { font-size:15pt; margin:20pt 0 6pt; color:#0F1B2D; border-bottom:2px solid #E8833A; padding-bottom:3pt; break-after:avoid }
+h3 { font-size:11.5pt; margin:12pt 0 4pt; color:#0F1B2D; break-after:avoid }
+p { margin:0 0 6pt }
+ul,ol { margin:0 0 7pt; padding-left:16pt } li { margin-bottom:2.5pt }
+code,.mono { font-family:'JetBrains Mono',monospace; font-size:9pt; background:#EFEDE7; padding:0 3pt; border-radius:3px }
+table { width:100%; border-collapse:collapse; margin:4pt 0 9pt; font-size:9.5pt; break-inside:avoid }
+th { text-align:left; background:#0F1B2D; color:#fff; padding:5pt 7pt; font-weight:600 }
+td { padding:5pt 7pt; border-bottom:1px solid #DAD6CC; vertical-align:top }
+.cover { background:#0F1B2D; color:#F6F5F1; padding:24pt 24pt 20pt; border-radius:8px; margin-bottom:14pt }
+.cover h1 { color:#fff } .cover .eb { color:#F0A06A; font-size:9pt; letter-spacing:2px; text-transform:uppercase; font-weight:600 }
+.cover p { color:#B8C4D6; margin:3pt 0 }
+.box { background:#FBEFE6; border-left:5px solid #B8561B; padding:8pt 11pt; border-radius:4px; margin:6pt 0 10pt; break-inside:avoid }
+.box.grey { background:#F1EFEA; border-left-color:#4A5568 }
+.step { display:flex; gap:10pt; margin:0 0 7pt; break-inside:avoid }
+.step .n { flex:0 0 22pt; height:22pt; border-radius:50%; background:#E8833A; color:#0F1B2D; font-weight:700; display:flex; align-items:center; justify-content:center; font-size:10pt }
+.step div { flex:1 }
+figure { margin:6pt 0 10pt; break-inside:avoid } figure img { width:100%; border:1px solid #DAD6CC; border-radius:4px }
+figcaption { font-size:9pt; color:#4A5568; font-style:italic; margin-top:3pt }
+.q { font-weight:600; margin:8pt 0 2pt; color:#0F1B2D; break-after:avoid }
+.small { font-size:9pt; color:#4A5568 }
+</style></head><body>
+
+<div class="cover">
+<p class="eb">Sécurité des réseaux sans fil · Projet de module</p>
+<h1>Guide de réalisation du projet KRACK</h1>
+<p>Ce qui a été fait, dans quel ordre, et ce qu’il faut savoir pour comprendre, refaire et défendre le travail.</p>
+<p style="margin-top:10pt">Étudiants : Mohamed Berguiga · Yahya Hattab · Mohamed Ali Jaziri</p>
+<p>Encadrant : Ahmed Ben Farah · Soutenance : jeudi 3 décembre 2026</p>
+</div>
+
+<h2>1. Le sujet en une phrase</h2>
+<p><b>Study and Simulation of Key Reinstallation Attacks against WPA2</b> : comprendre comment l’attaque KRACK (Vanhoef et Piessens, 2017) pousse un appareil Wi-Fi à <b>réinstaller une clé déjà utilisée</b>. Cette réinstallation remet à zéro son compteur de paquets (le nonce) et casse la confidentialité du chiffrement WPA2. Le projet illustre ensuite ce mécanisme par une simulation.</p>
+<div class="box"><b>Idée centrale à retenir.</b> WPA2 chiffre avec AES en mode compteur (CCMP). Si la même clé est utilisée deux fois avec le même nonce, on obtient le même flux de chiffrement (keystream), donc <span class="mono">C1 ⊕ C2 = P1 ⊕ P2</span>. KRACK ne vole pas la clé : il force la <b>réutilisation du nonce</b>.</div>
+
+<h2>2. Les livrables</h2>
+<table>
+<tr><th style="width:36%">Fichier (Téléchargements\Projet KRACK)</th><th>Contenu</th></tr>
+<tr><td><code>Rapport_KRACK_WPA2.pdf</code></td><td>Rapport final : 21 pages, 12 sections, 6 figures, 12 références. C’est la version à rendre.</td></tr>
+<tr><td><code>Rapport_KRACK_WPA2.docx</code></td><td>Le même rapport au format Word, pour le modifier ou le mettre au gabarit de l’établissement.</td></tr>
+<tr><td><code>Presentation_KRACK_WPA2.pdf</code></td><td>Les 15 diapositives de la soutenance (format 16:9).</td></tr>
+<tr><td><code>Guide_realisation_projet_KRACK.pdf</code></td><td>Ce document.</td></tr>
+<tr><td><code>wpa-Induction.pcap</code></td><td>Capture publique du wiki Wireshark, utilisée pour les figures 5 et 6. Utile pour une démonstration en direct.</td></tr>
+</table>
+<p class="small">Versions en ligne (privées, à partager avec le bouton « Partager ») : rapport https://claude.ai/artifact/H9ug6gkSKWx73pVdYoCKb4 · présentation https://claude.ai/artifact/HnRWrW98frkyr74i5CMxo5. La présentation en ligne contient aussi les notes d’orateur de chaque diapositive.</p>
+
+<h2>3. Les étapes de réalisation, dans l’ordre</h2>
+<div class="step"><span class="n">1</span><div><b>Cadrage du sujet.</b> L’intitulé contient deux attentes : une <i>étude</i>, qui explique WPA2 et l’attaque, et une <i>simulation</i>, qui montre le mécanisme. Le projet se place dans un cadre éthique : aucune attaque sur un réseau réel.</div></div>
+<div class="step"><span class="n">2</span><div><b>Recherche documentaire.</b> Sources consultées : l’article fondateur (ACM CCS 2017), l’article de suivi (CCS 2018), la norme IEEE 802.11i / 802.11-2020, l’avis CERT/CC VU#228519, les CVE-2017-13077 à 13088 et les correctifs des éditeurs. Les 12 références sont listées à la fin du rapport.</div></div>
+<div class="step"><span class="n">3</span><div><b>Plan du rapport.</b> Le rapport suit une progression logique : contexte → historique → clés WPA2 → handshake → rôle du nonce → attaque → variantes → impact → simulation → contre-mesures → perspectives → conclusion.</div></div>
+<div class="step"><span class="n">4</span><div><b>Rédaction des fondements (sections 1 à 5).</b> Ces sections couvrent la hiérarchie PMK → PTK (KCK, KEK, TK) et GTK, le déroulé du 4-way handshake avec le bit <i>Install</i> et le <i>Replay Counter</i>, le fonctionnement de CCMP et le numéro de paquet (PN) de 48 bits.</div></div>
+<div class="step"><span class="n">5</span><div><b>Rédaction de l’attaque (sections 6 à 8).</b> Ces sections présentent le principe en 4 étapes et les variantes : handshake de groupe, Fast BSS Transition 802.11r, clé nulle d’Android 6 / wpa_supplicant 2.4–2.5. Elles donnent aussi les conséquences selon CCMP, TKIP et GCMP, et le tableau des CVE.</div></div>
+<div class="step"><span class="n">6</span><div><b>Figures 1 à 4 (schémas dessinés).</b> Chronologie de la sécurité Wi-Fi, hiérarchie des clés, diagramme du handshake, diagramme de principe de KRACK.</div></div>
+<div class="step"><span class="n">7</span><div><b>Simulation, volet 1 : analyse Wireshark.</b> La capture publique <code>wpa-Induction.pcap</code> a été ouverte dans Wireshark 4.6.10 avec le filtre <code>eapol</code>, puis les champs du message 3 ont été lus. Les captures d’écran donnent les figures 5 et 6 (procédure détaillée en section 4).</div></div>
+<div class="step"><span class="n">8</span><div><b>Simulation, volet 2 : modélisation.</b> Le modèle logique comprend un point d’accès, un client et un canal qui bloque le message 4. Trois scénarios sont comparés : S1 référence, S2 client vulnérable, S3 client corrigé. Les traces sont obtenues par raisonnement à partir du comportement prévu par la norme (voir section 5).</div></div>
+<div class="step"><span class="n">9</span><div><b>Contre-mesures et conclusion (sections 10 à 12).</b> Le correctif consiste à ne jamais réinstaller une clé déjà installée (wpa_supplicant 2.7, IEEE 802.11-2020). Il est complété par PMF/802.11w, la désactivation de 802.11r et HTTPS/VPN. La conclusion ouvre sur WPA3/SAE, Dragonblood et FragAttacks.</div></div>
+<div class="step"><span class="n">10</span><div><b>Présentation.</b> 15 diapositives qui suivent le plan du rapport, avec des notes d’orateur. La capture Wireshark est sur la diapositive 11.</div></div>
+<div class="step"><span class="n">11</span><div><b>Exports.</b> Rapport en PDF et en Word, présentation en PDF, ce guide.</div></div>
+
+<h2>4. Refaire la partie Wireshark (figures 5 et 6)</h2>
+<p>Cette procédure n’utilise qu’un fichier de capture : il ne faut ni carte Wi-Fi ni réseau. Vous pouvez la refaire en direct pendant la soutenance.</p>
+<ol>
+<li>Installer Wireshark (version stable, <code>Windows x64 Installer</code> sur wireshark.org).</li>
+<li>Ouvrir <b>Fichier → Ouvrir</b> et choisir <code>wpa-Induction.pcap</code> (1093 trames).</li>
+<li>Dans la barre de filtre, taper <code>eapol</code> puis Entrée. Il reste 4 trames (87, 89, 92 et 94), de « Key (Message 1 of 4) » à « Key (Message 4 of 4) ». C’est la <b>Figure 5</b>.</li>
+<li>Cliquer sur la trame 92 (message 3). Dans le panneau du bas, sélectionner <b>802.1X Authentication</b> et appuyer sur <b>Maj + flèche droite</b> pour tout déplier. C’est la <b>Figure 6</b>.</li>
+</ol>
+<figure><img src="fig6-message3.jpg"><figcaption>Figure 6 du rapport : détail du message 3 (trame 92).</figcaption></figure>
+<table>
+<tr><th style="width:32%">Ce qu’on lit dans la trame 92</th><th>Pourquoi c’est important pour KRACK</th></tr>
+<tr><td><code>Install: Set</code></td><td>Le message 3 ordonne au client d’installer la clé. C’est l’instant où le compteur de paquets repart à zéro.</td></tr>
+<tr><td><code>Replay Counter: 1</code></td><td>Le message 3 porte le compteur r+1 (ici r = 0). Une retransmission porte un compteur plus grand, et le client l’accepte.</td></tr>
+<tr><td><code>Key ACK / Key MIC / Secure: Set</code></td><td>Le message est authentifié : on ne peut pas le fabriquer, mais on peut <b>pousser l’AP à le retransmettre</b> en bloquant le message 4.</td></tr>
+<tr><td><code>Encrypted Key Data: Set</code></td><td>Le message 3 transporte aussi la GTK chiffrée (clé de groupe), d’où la variante sur la GTK.</td></tr>
+<tr><td><code>WPA Key Nonce</code></td><td>C’est l’ANonce, identique dans les messages 1 et 3.</td></tr>
+</table>
+
+<h2>5. Comprendre la simulation (volet 2)</h2>
+<p>On compare ce que fait le client quand l’AP retransmet le message 3 parce que le message 4 a été bloqué.</p>
+<table>
+<tr><th>Scénario</th><th>PN avant la retransmission</th><th>PN après</th><th>Résultat</th></tr>
+<tr><td>S1 · Référence (pas de perte)</td><td>1, 2, 3, 4</td><td>—</td><td>Aucune réutilisation</td></tr>
+<tr><td><b>S2 · Client vulnérable</b></td><td>1, 2</td><td><b>1, 2</b></td><td><b>2 nonces réutilisés : même keystream</b></td></tr>
+<tr><td>S3 · Client corrigé</td><td>1, 2</td><td>3, 4</td><td>Aucune réutilisation : la clé n’est pas réinstallée</td></tr>
+</table>
+<div class="box grey"><b>À dire honnêtement au jury.</b> Le volet 2 est une <b>modélisation</b>. Ses traces viennent du comportement décrit par la norme et par l’article de Vanhoef, pas d’une attaque exécutée sur du matériel. C’est un choix volontaire et éthique : cadre académique, aucun réseau tiers touché. Le volet 1, lui, repose sur une vraie capture.</div>
+
+<h2>6. Notions à maîtriser</h2>
+<table>
+<tr><th style="width:24%">Terme</th><th>Définition courte</th></tr>
+<tr><td>PMK</td><td>Pairwise Master Key, 256 bits. En WPA2-Personnel : PBKDF2(mot de passe, SSID, 4096 itérations).</td></tr>
+<tr><td>PTK</td><td>Pairwise Transient Key, dérivée de la PMK, de l’ANonce, du SNonce et des deux adresses MAC. Elle est découpée en KCK, KEK et TK.</td></tr>
+<tr><td>KCK / KEK / TK</td><td>KCK calcule le MIC des messages EAPOL, KEK chiffre la GTK, TK chiffre les données (c’est la cible de KRACK).</td></tr>
+<tr><td>GTK</td><td>Group Temporal Key : clé partagée pour le trafic broadcast et multicast.</td></tr>
+<tr><td>ANonce / SNonce</td><td>Nombres aléatoires de l’AP et du client, échangés aux messages 1 et 2.</td></tr>
+<tr><td>Replay Counter</td><td>Compteur des messages EAPOL-Key, qui protège contre le rejeu des messages du handshake.</td></tr>
+<tr><td>PN (nonce CCMP)</td><td>Numéro de paquet de 48 bits, incrémenté à chaque trame et remis à zéro à l’installation de la clé.</td></tr>
+<tr><td>Keystream</td><td>Flux pseudo-aléatoire produit par AES-CTR à partir de (TK, PN) et combiné au texte clair par XOR.</td></tr>
+<tr><td>MitM multicanal</td><td>Position de l’attaquant : il clone l’AP sur un autre canal pour relayer ou bloquer les messages.</td></tr>
+<tr><td>PMF / 802.11w</td><td>Protection des trames de gestion. Elle complète le correctif sans le remplacer.</td></tr>
+</table>
+
+<h2>7. KRACK en 5 étapes (à savoir réexpliquer sans support)</h2>
+<ol>
+<li>L’attaquant se place en homme du milieu sur un autre canal, sans connaître le mot de passe.</li>
+<li>Il relaie les messages 1 à 3 : le client installe la PTK et commence à chiffrer avec PN = 1, 2, …</li>
+<li>Il bloque le message 4 : l’AP croit qu’il est perdu et retransmet le message 3.</li>
+<li>Le client, conforme à la norme, accepte ce message 3 et <b>réinstalle la même clé</b> : le PN repart à 1.</li>
+<li>Les trames suivantes réutilisent les mêmes keystreams. Avec un texte clair connu (en-têtes ARP, DHCP…), on peut déchiffrer d’autres trames. Avec TKIP ou GCMP, on peut aussi en forger.</li>
+</ol>
+
+<h2>8. Préparer la soutenance</h2>
+<h3>Proposition de répartition (environ 15 minutes)</h3>
+<table>
+<tr><th style="width:30%">Étudiant</th><th style="width:18%">Diapositives</th><th>Thème</th></tr>
+<tr><td>Mohamed Berguiga</td><td>1 à 5</td><td>Introduction, contexte, historique, hiérarchie des clés</td></tr>
+<tr><td>Yahya Hattab</td><td>6 à 10</td><td>Handshake, nonce, attaque KRACK, impact, simulation</td></tr>
+<tr><td>Mohamed Ali Jaziri</td><td>11 à 15</td><td>Wireshark, résultats, contre-mesures, conclusion, questions</td></tr>
+</table>
+<p class="small">Répartition indicative, à adapter à votre groupe.</p>
+
+<h3>Questions probables du jury</h3>
+<p class="q">KRACK permet-il de trouver le mot de passe Wi-Fi ?</p><p>Non. Il force la réutilisation du nonce. Le mot de passe et la PMK restent inconnus de l’attaquant.</p>
+<p class="q">Pourquoi le handshake, prouvé sûr, a-t-il été cassé ?</p><p>Les preuves portaient sur le secret des clés négociées, pas sur le moment où la clé est installée ni sur les compteurs. KRACK exploite cet état, qui n’était pas modélisé.</p>
+<p class="q">Pourquoi Android 6 et Linux étaient-ils plus touchés ?</p><p>wpa_supplicant 2.4 et 2.5 effaçaient la TK de la mémoire après l’installation. À la réinstallation, ils installaient donc une clé entièrement nulle, et le trafic devenait lisible. Environ 41 % des appareils Android étaient concernés en 2017.</p>
+<p class="q">Faut-il changer le mot de passe Wi-Fi ?</p><p>Non, cela ne sert à rien. Il faut mettre à jour les clients, ainsi que les AP qui utilisent 802.11r.</p>
+<p class="q">Faut-il mettre à jour le point d’accès ou le client ?</p><p>Surtout le client, car c’est lui qui réinstalle la clé. L’AP est concerné s’il utilise 802.11r ou s’il joue lui-même le rôle de client (répéteur).</p>
+<p class="q">HTTPS protège-t-il encore les données ?</p><p>Oui. KRACK casse la couche Wi-Fi, pas le chiffrement de bout en bout (TLS, VPN), à condition que celui-ci soit correctement utilisé.</p>
+<p class="q">WPA3 règle-t-il le problème ?</p><p>WPA3 remplace l’échange PSK par SAE, mais garde le 4-way handshake : il dépend donc lui aussi du correctif. WPA3 a eu ses propres failles (Dragonblood, 2019).</p>
+<p class="q">Pourquoi ne pas avoir fait l’attaque en vrai ?</p><p>C’est un choix éthique et légal : la simulation montre le mécanisme sans émettre de trames sur un réseau. La capture analysée est publique et ne contient qu’un handshake normal.</p>
+
+<h2>9. Points d’attention</h2>
+<ul>
+<li><b>Date de soutenance</b> : « jeudi 3 décembre 2026 » a été déduit de « jeudi prochain ». Si elle est fausse, corrigez-la sur la page de garde du rapport et sur la première diapositive.</li>
+<li>Relisez le rapport ensemble avant de le rendre, et vérifiez que chacun sait expliquer chaque figure.</li>
+<li>Pour une démonstration en direct, gardez Wireshark et <code>wpa-Induction.pcap</code> prêts sur l’ordinateur de soutenance.</li>
+<li>Les versions en ligne sont privées : partagez-les si vos binômes ou l’encadrant doivent les ouvrir.</li>
+</ul>
+
+<h2>10. Outils utilisés</h2>
+<ul>
+<li>Wireshark 4.6.10, pour l’analyse de la capture.</li>
+<li>La capture <code>wpa-Induction.pcap</code>, tirée de wiki.wireshark.org (rubrique SampleCaptures).</li>
+<li>Claude (assistant IA) : recherche, rédaction, schémas, mise en page et exports, à partir du sujet et des informations fournies par le groupe.</li>
+</ul>
+<p class="small">Référence principale : M. Vanhoef et F. Piessens, « Key Reinstallation Attacks: Forcing Nonce Reuse in WPA2 », ACM CCS 2017 · krackattacks.com</p>
+</body></html>

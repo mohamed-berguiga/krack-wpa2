@@ -1,0 +1,21 @@
+<section id="impact">
+<div class="head">
+<p class="eyebrow">Impact</p>
+<h2>Dix CVE, et un cas critique : la clé nulle</h2>
+</div>
+<div class="split">
+<table class="t">
+<tr><th style="width:62%">Système</th><th style="width:38%">Gravité</th></tr>
+<tr class="hlrow"><td>Linux, Android 6.0+ (wpa_supplicant 2.4/2.5)</td><td><b>Critique : clé nulle</b></td></tr>
+<tr><td>macOS, OpenBSD</td><td>Élevée</td></tr>
+<tr><td>Points d’accès avec 802.11r (FT)</td><td>Élevée</td></tr>
+<tr><td>Windows, iOS</td><td>Moyenne (GTK seulement)</td></tr>
+</table>
+<div class="card hl rise" style="--i:1">
+<p class="big">41 %</p>
+<p class="txt">des appareils Android en 2017 installaient une TK <b>entièrement nulle</b> lors de la réinstallation, selon les auteurs : tout leur trafic devenait lisible.</p>
+</div>
+</div>
+<p class="txt">CVE-2017-13077 à 13088 · Ce que KRACK ne permet pas : retrouver le mot de passe, ni lire un trafic protégé par HTTPS ou un VPN.</p>
+<aside>KRACK regroupe dix vulnérabilités, une par handshake et par type de clé. Le cas le plus grave concerne wpa_supplicant 2.4 et 2.5 : comme la clé était effacée de la mémoire après installation, la réinstallation installait une clé composée de zéros. Windows et iOS refusaient le message 3 retransmis et échappaient à la variante principale, mais restaient vulnérables via la clé de groupe.</aside>
+</section>

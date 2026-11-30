@@ -1,0 +1,15 @@
+<section id="wireshark">
+<div class="head">
+<p class="eyebrow">Volet 1 · Wireshark</p>
+<h2>Le message 3 porte le bit Install</h2>
+</div>
+<div class="split">
+<img src="/_blob/ed500511f083fe1cea8c61f293079732" alt="Capture Wireshark : filtre eapol, les quatre messages du handshake" class="shot" style="width:980px;height:560px;object-fit:contain">
+<div class="grid">
+<div class="card rise" style="--i:0"><p class="num">MESSAGES 1 ET 3</p><p class="txt">Portent l’ANonce</p></div>
+<div class="card hl rise" style="--i:1"><p class="num">MESSAGE 3</p><p class="txt">Install = 1, GTK chiffrée, compteur r+1</p></div>
+<div class="card rise" style="--i:2"><p class="num">MESSAGE 4</p><p class="txt">Accusé de réception, compteur r+1</p></div>
+</div>
+</div>
+<aside>Ici, la capture Wireshark avec le filtre eapol montre les quatre messages. Dans le détail du message 3, on voit le bit Install à 1 : c’est l’instant où le client installe la clé. C’est exactement ce message que l’AP retransmet si le message 4 n’arrive pas.</aside>
+</section>

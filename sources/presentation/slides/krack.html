@@ -1,0 +1,14 @@
+<section id="krack">
+<div class="head">
+<p class="eyebrow">L’attaque KRACK</p>
+<h2>Un message 3 retransmis remet le compteur à zéro</h2>
+</div>
+<div class="grid g4">
+<div class="card rise" style="--i:0"><p class="num">ÉTAPE 1</p><h3>Handshake relayé</h3><p class="txt">Le client reçoit le message 3 et installe la PTK. PN = 0.</p></div>
+<div class="card rise" style="--i:1"><p class="num">ÉTAPE 2</p><h3>Message 4 bloqué</h3><p class="txt">L’AP ne reçoit pas l’accusé : pour lui, le handshake n’est pas fini.</p></div>
+<div class="card rise" style="--i:2"><p class="num">ÉTAPE 3</p><h3>Trafic chiffré</h3><p class="txt">Le client émet des trames avec PN = 1, 2, 3…</p></div>
+<div class="card hl rise" style="--i:3"><p class="num">ÉTAPE 4</p><h3>Réinstallation</h3><p class="txt">L’AP retransmet le message 3. Le client réinstalle la même clé : <b>PN = 0</b>.</p></div>
+</div>
+<p class="txt">Hypothèse : l’attaquant est en position d’homme du milieu (MitM multicanal). Il ne connaît ni le mot de passe ni la PMK.</p>
+<aside>L’attaquant se place entre le client et l’AP. Il laisse passer les trois premiers messages, puis empêche le message 4 d’arriver. Le client, lui, a déjà installé la clé et commence à chiffrer. L’AP retransmet le message 3, le client l’accepte comme la norme le demande, et réinstalle la même clé. Son compteur repart de zéro : les numéros de paquets déjà utilisés le sont une seconde fois. La preuve formelle de 2005 restait vraie : la clé reste secrète. Mais le modèle ne décrivait pas le moment de l’installation de la clé.</aside>
+</section>

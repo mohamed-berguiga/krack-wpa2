@@ -1,0 +1,9 @@
+<section id="nonce" class="dark center">
+<div class="head">
+<p class="eyebrow">Le cœur du problème</p>
+<h2>Même clé + même nonce = même keystream</h2>
+</div>
+<p class="formula rise" style="--i:1">C1 ⊕ C2 = P1 ⊕ P2</p>
+<p class="lead rise" style="--i:2">CCMP chiffre en mode CTR : le keystream ne dépend que de la clé TK et du numéro de paquet (PN). Si le PN se répète, un seul texte clair connu (en-tête ARP, DHCP…) suffit à révéler l’autre.</p>
+<aside>CCMP utilise AES en mode compteur : on chiffre un compteur pour obtenir un flux de clé, qu’on combine au texte par XOR. Si deux trames utilisent le même numéro de paquet avec la même clé, le flux de clé s’annule quand on fait le XOR des deux textes chiffrés. Avec TKIP et GCMP, c’est encore pire : on peut aussi forger des trames.</aside>
+</section>
